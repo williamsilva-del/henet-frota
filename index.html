@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102c27"><meta name="description" content="Sistema de Gestão de Frota HENET">
+  <title>Frota HENET | Gestão de Frota</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <section id="loginScreen" class="login-screen">
+    <div class="login-art"><div class="brand-mark">H</div><span class="eyebrow">GESTÃO INTELIGENTE</span><h1>Frota<br><em>HENET</em></h1><p>Controle, eficiência e cuidado com o patrimônio.</p><div class="login-art-foot">PLATAFORMA DE GESTÃO DE FROTA</div></div>
+    <div class="login-panel"><div class="login-box"><div class="mobile-brand"><span class="brand-mark">H</span> HENET</div><span class="eyebrow">BEM-VINDO(A)</span><h2>Acesse sua conta</h2><p class="muted">Entre com seu usuário autorizado para continuar.</p>
+      <form id="loginForm"><label>E-mail<input id="loginEmail" type="email" autocomplete="username" required placeholder="nome@henet.com.br"></label><label>Senha<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Sua senha"></label><button class="btn primary full" type="submit">Entrar no sistema <span>→</span></button><div id="loginError" class="form-error"></div></form>
+      <div class="login-note">Acesso restrito a usuários autorizados pela HENET.</div></div></div>
+  </section>
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar"><div class="side-brand"><span class="brand-mark">H</span><div><b>HENET</b><small>GESTÃO DE FROTA</small></div><button id="closeSidebar" class="icon-btn mobile-only" aria-label="Fechar menu">×</button></div>
+      <div class="side-label">VISÃO GERAL</div><nav id="navigation">
+        <button class="nav-item active" data-page="dashboard"><span>▦</span>Painel gerencial</button>
+        <div class="side-label">GESTÃO OPERACIONAL</div>
+        <button class="nav-item" data-page="veiculos"><span>▣</span>Veículos <i id="countVeiculos">0</i></button>
+        <button class="nav-item" data-page="custos"><span>↗</span>Custos e despesas</button>
+        <button class="nav-item" data-page="manutencoes"><span>⚙</span>Manutenções</button>
+        <button class="nav-item" data-page="infracoes"><span>⊘</span>Multas e infrações</button>
+        <button class="nav-item" data-page="incidentes"><span>⚠</span>Incidentes</button>
+        <button class="nav-item" data-page="alertas"><span>♧</span>Alertas <i id="countAlertas">0</i></button>
+      </nav>
+      <div class="sidebar-bottom"><div class="online-dot"></div><span>Dados sincronizados na nuvem</span><div class="side-user"><div class="avatar" id="userAvatar">U</div><div class="user-meta"><b id="userName">Usuário</b><small id="userEmail">—</small></div><button id="logoutBtn" class="icon-btn" title="Sair">↗</button></div></div>
+    </aside>
+    <div class="main-area"><header class="topbar"><button id="menuBtn" class="icon-btn mobile-only">☰</button><div class="crumb"><span>HENET</span><b>/</b><strong id="pageTitle">Painel gerencial</strong></div><div class="top-actions"><span class="sync-status"><i></i> Sincronizado</span><span class="today" id="todayLabel"></span></div></header>
+      <main id="mainContent"><div class="loading">Carregando informações...</div></main>
+      <footer>HENET · Sistema de Gestão de Frota <span>Uso interno · Versão 1.0</span></footer>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+  <dialog id="recordDialog" class="modal"><form id="recordForm" class="modal-form"><div class="modal-head"><div><span class="eyebrow">CADASTRO</span><h2 id="modalTitle">Novo registro</h2></div><button type="button" class="icon-btn" id="modalClose">×</button></div><div id="formFields" class="form-grid"></div><div class="modal-actions"><button type="button" class="btn ghost" id="modalCancel">Cancelar</button><button type="submit" class="btn primary">Salvar registro</button></div><div id="formError" class="form-error"></div></form></dialog>
+  <dialog id="confirmDialog" class="modal confirm-modal"><div class="modal-form"><div class="modal-head"><h2>Excluir registro?</h2><button class="icon-btn" id="confirmClose">×</button></div><p class="muted">Essa ação não poderá ser desfeita.</p><div class="modal-actions"><button class="btn ghost" id="confirmCancel">Cancelar</button><button class="btn danger" id="confirmDelete">Excluir</button></div></div></dialog>
+</body></html>
